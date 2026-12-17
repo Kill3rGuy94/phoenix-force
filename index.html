@@ -1085,4 +1085,1356 @@
                                 Το απόλυτο geek κατάστημα! Ανακάλυψε χειροποίητες δημιουργίες, δώρα και μοναδικά items εμπνευσμένα από τα αγαπημένα σου games, anime και pop culture.
                             </p>
 
-                            <div class="flex flex-wrap
+                            <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
+                                <span class="text-[11px] font-semibold bg-black/40 border border-gray-700 text-gray-300 di-force-white px-3 py-1 rounded-full">👕 Geek Apparel</span>
+                                <span class="text-[11px] font-semibold bg-black/40 border border-gray-700 text-gray-300 di-force-white px-3 py-1 rounded-full">🎨 Handmade Creations</span>
+                                <span class="text-[11px] font-semibold bg-black/40 border border-gray-700 text-gray-300 di-force-white px-3 py-1 rounded-full">🎁 Unique Gifts</span>
+                            </div>
+
+                            <!-- Scratch-to-Reveal Card -->
+                            <div class="pt-2">
+                                <div class="flex items-center justify-between mb-1.5 px-1">
+                                    <span class="text-[10px] font-black uppercase tracking-widest text-phoenix-500">🎟️ Ξύσε την κάρτα για έκπληξη</span>
+                                    <button type="button" id="resetScratchBtn" onclick="resetScratchCard()" class="text-[10px] text-gray-400 hover:text-phoenix-500 font-semibold transition">↻ Ξανά</button>
+                                </div>
+                                <div id="geekakiScratchWrap" class="relative h-24 w-full rounded-2xl overflow-hidden border border-phoenix-500/45 bg-black/50 select-none">
+                                    <!-- Underneath Revealed Content -->
+                                    <div class="absolute inset-0 flex flex-col sm:flex-row items-center justify-between gap-2 px-4 py-3 text-center sm:text-left">
+                                        <div class="min-w-0">
+                                            <span id="scratchBadge" class="block text-[9px] font-black uppercase tracking-widest text-phoenix-500 notranslate">★ ΕΠΙΣΗΜΟΣ ΣΥΝΕΡΓΑΤΗΣ ★</span>
+                                            <span id="scratchText" class="block text-xs sm:text-sm font-bold text-white di-force-white truncate">Μπες στο Discord μας για giveaways & drops!</span>
+                                        </div>
+                                        <button type="button" id="scratchCopyBtn" onclick="copyScratchValue()" class="shrink-0 bg-gradient-to-r from-phoenix-500 to-phoenix-red text-white di-force-white text-[11px] font-black px-3.5 py-2 rounded-lg hover:opacity-95 transition phx-glow-sm">
+                                            Αντιγραφή Link ↗
+                                        </button>
+                                    </div>
+                                    <!-- Scratch Foil Canvas -->
+                                    <canvas id="geekakiScratchCanvas" class="absolute inset-0 w-full h-full z-10"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row items-center gap-4">
+                                <a href="https://www.geekaki.gr/en" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-phoenix-500 to-phoenix-red hover:opacity-95 text-white di-force-white px-8 py-4 rounded-xl font-black tracking-wide text-sm phx-glow-cta transition transform hover:-translate-y-0.5">
+                                    <span>🛒 Επίσκεψη στο Geekaki</span>
+                                    <span>↗</span>
+                                </a>
+                                <span class="text-xs text-gray-400 font-mono notranslate">www.geekaki.gr/en</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Become a Partner Callout -->
+                <div class="mt-10 glass p-6 rounded-2xl border border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                    <div>
+                        <h4 class="text-white font-bold text-base">Θέλεις να συνεργαστείς με την <span class="notranslate">Phoenix Force</span>;</h4>
+                        <p class="text-gray-400 text-xs">Επικοινώνησε μαζί μας στο Discord ή στείλε μας μήνυμα για sponsorships & collaborations.</p>
+                    </div>
+                    <button onclick="navigate('discord')" class="shrink-0 border border-phoenix-500/60 text-phoenix-500 hover:bg-phoenix-500 hover:text-white px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition">
+                        Επικοινωνία ↗
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community / Socials Section -->
+        <section id="discord" class="page-section hidden py-16 text-center">
+            <div class="glass p-10 md:p-14 rounded-2xl max-w-3xl mx-auto border border-phoenix-500/30 relative shadow-2xl">
+                <!-- Isolated ambient glow clip layer so QR Popover is never clipped -->
+                <div class="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
+                    <div class="absolute -top-20 -left-20 w-60 h-60 bg-phoenix-500/15 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-20 -right-20 w-60 h-60 bg-phoenix-red/15 rounded-full blur-3xl"></div>
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl font-black mb-3 text-white tracking-wide relative z-10">ΜΠΕΣ ΣΤΗΝ ΚΟΙΝΟΤΗΤΑ</h2>
+                <p class="text-gray-300 mb-8 max-w-xl mx-auto relative z-10 text-sm sm:text-base">Συνδέσου μαζί μας σε όλες τις πλατφόρμες, μπες στον επίσημο Discord server μας και παρακολούθησε τα live streams και τα clips μας.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-20">
+                    <!-- Discord Button with Hover QR Code Popover & Copy Invite -->
+                    <div class="relative group" id="discordBtnWrap">
+                        <a href="https://discord.gg/dVAChyHX4j" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 glass hover:bg-phoenix-500/20 hover:border-phoenix-500 text-white px-6 py-3.5 rounded font-bold border border-phoenix-500/40 transition transform hover:-translate-y-1">
+                            <span>Discord Server ↗</span>
+                        </a>
+                        <!-- Hover QR Popover -->
+                        <div id="discordQrPopover" class="opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 absolute left-1/2 -translate-x-1/2 bottom-full mb-3 z-40 w-48 glass rounded-2xl p-3 border border-phoenix-500/50 shadow-2xl text-center">
+                            <span class="block text-[9px] font-black uppercase tracking-widest text-phoenix-500 mb-2 notranslate">SCAN ΓΙΑ DISCORD</span>
+                            <div class="bg-white rounded-xl p-1.5 flex items-center justify-center mx-auto w-32 h-32">
+                                <img id="discordQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=4&data=https%3A%2F%2Fdiscord.gg%2FdVAChyHX4j" alt="Discord QR Code" class="w-full h-full object-contain rounded" onerror="this.style.display='none'; document.getElementById('qrFallbackText').classList.remove('hidden');">
+                                <span id="qrFallbackText" class="hidden text-[10px] font-mono text-gray-800 break-all notranslate">discord.gg/dVAChyHX4j</span>
+                            </div>
+                            <button type="button" onclick="copyDiscordInvite(event)" class="mt-2 w-full py-1.5 rounded-lg bg-phoenix-500/20 hover:bg-phoenix-500 text-phoenix-500 hover:text-white text-[10px] font-black transition notranslate">
+                                📋 Copy Invite
+                            </button>
+                        </div>
+                    </div>
+
+                    <a href="https://www.twitch.tv/phoenix_force_g" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 glass hover:bg-phoenix-500/20 hover:border-phoenix-500 text-white px-6 py-3.5 rounded font-bold border border-phoenix-500/40 transition transform hover:-translate-y-1">
+                        <span>Κανάλι Ομάδας ↗</span>
+                    </a>
+                    <a href="https://www.instagram.com/phoenixforceg?dlrf=aXdyejZmNXcwenR6" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 glass hover:bg-phoenix-500/20 hover:border-phoenix-500 text-white px-6 py-3.5 rounded font-bold border border-gray-700 transition transform hover:-translate-y-1">
+                        <span>Instagram ↗</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@phoenix_force96?_r=1" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 glass hover:bg-phoenix-500/20 hover:border-phoenix-500 text-white px-6 py-3.5 rounded font-bold border border-gray-700 transition transform hover:-translate-y-1">
+                        <span>TikTok ↗</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Quick Copy Invite & QR Button -->
+                <div class="mt-4 flex justify-center gap-2 relative z-10">
+                    <button type="button" onclick="copyDiscordInvite(event)" class="text-[11px] font-bold text-gray-400 hover:text-phoenix-500 px-3 py-1 rounded-full border border-gray-700/60 hover:border-phoenix-500/50 transition notranslate">
+                        📋 discord.gg/dVAChyHX4j
+                    </button>
+                </div>
+
+                <!-- Twitch-Style Floating Reactions Bar -->
+                <div class="mt-8 pt-6 border-t border-gray-800/70 relative z-10">
+                    <span class="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-3">Στείλε Vibe στην Κοινότητα</span>
+                    <div class="inline-flex flex-wrap justify-center gap-2.5">
+                        <button type="button" onclick="triggerReaction('hype', '🔥', this)" class="glass px-4 py-2 rounded-full border border-phoenix-500/40 hover:border-phoenix-500 hover:bg-phoenix-500/15 transition transform active:scale-95 flex items-center gap-2 text-sm font-bold text-white">
+                            <span>🔥</span><span class="notranslate">Hype</span>
+                            <span id="reactCount-hype" class="notranslate text-[11px] font-mono text-phoenix-500 bg-black/30 px-2 py-0.5 rounded-full">0</span>
+                        </button>
+                        <button type="button" onclick="triggerReaction('gg', '💜', this)" class="glass px-4 py-2 rounded-full border border-phoenix-500/40 hover:border-phoenix-500 hover:bg-phoenix-500/15 transition transform active:scale-95 flex items-center gap-2 text-sm font-bold text-white">
+                            <span>💜</span><span class="notranslate">GG</span>
+                            <span id="reactCount-gg" class="notranslate text-[11px] font-mono text-phoenix-500 bg-black/30 px-2 py-0.5 rounded-full">0</span>
+                        </button>
+                        <button type="button" onclick="triggerReaction('phx', '👑', this)" class="glass px-4 py-2 rounded-full border border-phoenix-500/40 hover:border-phoenix-500 hover:bg-phoenix-500/15 transition transform active:scale-95 flex items-center gap-2 text-sm font-bold text-white">
+                            <span>👑</span><span class="notranslate">PHX</span>
+                            <span id="reactCount-phx" class="notranslate text-[11px] font-mono text-phoenix-500 bg-black/30 px-2 py-0.5 rounded-full">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apply / Join Section -->
+        <section id="join" class="page-section hidden py-16 text-center">
+            <h2 class="text-4xl font-black mb-3 text-phoenix-500">ΓΙΝΕ ΜΕΛΟΣ ΤΗΣ PHOENIX</h2>
+            <p class="text-gray-400 mb-10 max-w-xl mx-auto">Αναζητούμε αφοσιωμένους streamers και παίκτες για να ενισχύσουμε το ρόστερ μας.</p>
+            <form id="applyForm" action="https://formspree.io/f/xgakwerk" class="max-w-md mx-auto glass p-8 rounded-2xl flex flex-col gap-4 text-left border border-phoenix-500/20" method="POST">
+                <input type="text" name="gamertag" placeholder="Όνομα / Gamertag" required class="w-full p-3.5 rounded bg-black/40 border border-gray-700 focus:outline-none focus:border-phoenix-500 text-white">
+                <input type="url" name="link" placeholder="Twitch / YouTube Link" required class="w-full p-3.5 rounded bg-black/40 border border-gray-700 focus:outline-none focus:border-phoenix-500 text-white">
+                <textarea name="message" placeholder="Πες μας λίγα λόγια για εσένα..." rows="4" required class="w-full p-3.5 rounded bg-black/40 border border-gray-700 focus:outline-none focus:border-phoenix-500 text-white"></textarea>
+                <button type="submit" class="bg-phoenix-red hover:bg-phoenix-500 text-white di-force-white font-bold py-3.5 rounded transition phx-glow-red">Υποβολή Αίτησης</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass text-center py-8 mt-auto border-t border-gray-800 text-gray-500 text-xs tracking-widest uppercase">
+        <p>© 2026 <span class="notranslate">PHOENIX FORCE</span> / CREATOR COLLECTIVE. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <!-- Load Config First -->
+    <script src="config.js"></script>
+
+    <!-- Main Logic & Rendering -->
+    <script>
+        // Safe localStorage helpers
+        function safeGet(key, fallback) {
+            try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+        }
+        function safeSet(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) {}
+        }
+
+        if (typeof PHOENIX_CONFIG !== 'undefined' && PHOENIX_CONFIG.formspreeEndpoint) {
+            document.getElementById('applyForm').action = PHOENIX_CONFIG.formspreeEndpoint;
+        }
+
+        // --- Easy Geekaki Scratch-to-Reveal Config ---
+        // Αν βγάλετε επίσημο εκπτωτικό κωδικό, βάλτε τον στο `code` (π.χ. "PHX10").
+        const GEEKAKI_PARTNER_REVEAL = {
+            code: "",
+            badge: "★ ΕΠΙΣΗΜΟΣ ΣΥΝΕΡΓΑΤΗΣ ★",
+            fallbackText: "Μπες στο Discord μας για giveaways & drops!",
+            copyValue: "https://www.geekaki.gr/en",
+            copyLabel: "Αντιγραφή Link ↗"
+        };
+
+        // --- Web Audio API Synthesizer (No external audio files needed) ---
+        let sfxEnabled = safeGet('phx_sfx', 'on') === 'on';
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!sfxEnabled) return null;
+            if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, duration = 0.08, type = 'triangle', volume = 0.05, endFreq = null) {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+            gain.gain.setValueAtTime(volume, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration);
+        }
+
+        function updateSfxBtn() {
+            const icon = document.getElementById('sfxIcon');
+            if (icon) icon.textContent = sfxEnabled ? '🔊' : '🔇';
+        }
+        document.getElementById('sfxToggleBtn').addEventListener('click', () => {
+            sfxEnabled = !sfxEnabled;
+            safeSet('phx_sfx', sfxEnabled ? 'on' : 'off');
+            updateSfxBtn();
+            if (sfxEnabled) playTone(520, 0.09, 'sine', 0.06, 760);
+            showToast(sfxEnabled ? '🔊 Οι ήχοι UI ενεργοποιήθηκαν.' : '🔇 Οι ήχοι UI απενεργοποιήθηκαν.');
+        });
+        updateSfxBtn();
+
+        // --- Toast Notifications ---
+        function showToast(message, options = {}) {
+            const container = document.getElementById('phxToastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'phx-toast pointer-events-auto glass rounded-2xl p-3 border border-phoenix-500/45 shadow-2xl flex items-center gap-3 text-xs';
+            const avatarHtml = options.avatar
+                ? `<img src="${options.avatar}" alt="" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border border-green-500/60 shrink-0">`
+                : `<span class="w-2.5 h-2.5 rounded-full ${options.isLive ? 'bg-green-500 live-dot' : 'bg-phoenix-500'} shrink-0"></span>`;
+
+            const actionHtml = options.actionUrl
+                ? `<a href="${options.actionUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-phoenix-500 to-phoenix-red text-white di-force-white font-black text-[10px] hover:opacity-90 transition">${options.actionLabel || 'Δες ↗'}</a>`
+                : (options.onAction
+                    ? `<button type="button" class="toast-action shrink-0 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-phoenix-500 to-phoenix-red text-white di-force-white font-black text-[10px] hover:opacity-90 transition">${options.actionLabel || 'Άνοιγμα'}</button>`
+                    : '');
+
+            toast.innerHTML = `
+                ${avatarHtml}
+                <div class="min-w-0 flex-grow">
+                    ${options.title ? `<span class="block font-black text-green-400 text-[10px] uppercase tracking-wider notranslate">${options.title}</span>` : ''}
+                    <span class="block text-white font-semibold leading-snug">${message}</span>
+                </div>
+                ${actionHtml}
+                <button type="button" aria-label="Κλείσιμο" class="toast-close text-gray-400 hover:text-white px-1 text-sm leading-none">×</button>
+            `;
+
+            const dismiss = () => {
+                toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-16px)';
+                setTimeout(() => toast.remove(), 260);
+            };
+            toast.querySelector('.toast-close').addEventListener('click', dismiss);
+            if (options.onAction) {
+                const actBtn = toast.querySelector('.toast-action');
+                if (actBtn) actBtn.addEventListener('click', () => { options.onAction(); dismiss(); });
+            }
+
+            // Cap max simultaneous toasts to 3
+            while (container.children.length >= 3) {
+                container.firstElementChild.remove();
+            }
+            container.appendChild(toast);
+            setTimeout(dismiss, options.duration || 5000);
+        }
+
+        // --- Accent Color Palette Switcher ---
+        function applyPalette(paletteName) {
+            const valid = ['orange', 'crimson', 'violet', 'cyan'];
+            const name = valid.includes(paletteName) ? paletteName : 'orange';
+            if (name === 'orange') {
+                document.documentElement.removeAttribute('data-palette');
+            } else {
+                document.documentElement.setAttribute('data-palette', name);
+            }
+            document.querySelectorAll('.palette-dot').forEach(dot => {
+                dot.classList.toggle('is-selected', dot.dataset.setPalette === name);
+            });
+            safeSet('phx_palette', name);
+            if (scratchInitialized && !scratchCleared) {
+                drawScratchFoil();
+            }
+        }
+        document.querySelectorAll('.palette-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                applyPalette(dot.dataset.setPalette);
+                playTone(620, 0.08, 'sine', 0.05, 860);
+            });
+        });
+
+        // --- Custom Gaming Reticle + Click Ripple ---
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const reticleEl = document.getElementById('phxReticle');
+        let reticleEnabled = isFinePointer && safeGet('phx_reticle', 'on') === 'on';
+        let retX = -100, retY = -100, curRetX = -100, curRetY = -100, retVisible = false;
+
+        function syncReticleState() {
+            const btn = document.getElementById('reticleToggleBtn');
+            if (btn) {
+                btn.classList.toggle('text-phoenix-500', reticleEnabled);
+                btn.classList.toggle('bg-phoenix-500/15', reticleEnabled);
+            }
+            if (!reticleEnabled && reticleEl) {
+                reticleEl.classList.remove('is-visible');
+            }
+        }
+        if (reticleEl && isFinePointer) {
+            window.addEventListener('mousemove', (e) => {
+                retX = e.clientX;
+                retY = e.clientY;
+                if (!retVisible) {
+                    curRetX = retX; curRetY = retY;
+                    retVisible = true;
+                }
+                if (reticleEnabled) reticleEl.classList.add('is-visible');
+                const target = e.target;
+                const interactive = target && target.closest && target.closest('a, button, input, textarea, [role="button"], .info-term');
+                reticleEl.classList.toggle('is-hovering', Boolean(interactive));
+            }, { passive: true });
+            document.addEventListener('mouseleave', () => {
+                reticleEl.classList.remove('is-visible');
+            });
+            (function loopReticle() {
+                curRetX += (retX - curRetX) * 0.22;
+                curRetY += (retY - curRetY) * 0.22;
+                if (reticleEnabled && retVisible) {
+                    reticleEl.style.left = curRetX + 'px';
+                    reticleEl.style.top = curRetY + 'px';
+                }
+                requestAnimationFrame(loopReticle);
+            })();
+        }
+        document.getElementById('reticleToggleBtn').addEventListener('click', () => {
+            reticleEnabled = !reticleEnabled;
+            safeSet('phx_reticle', reticleEnabled ? 'on' : 'off');
+            syncReticleState();
+            playTone(reticleEnabled ? 700 : 340, 0.07, 'triangle', 0.04);
+            showToast(reticleEnabled ? '🎯 Gaming κέρσορας ενεργός.' : 'Gaming κέρσορας ανενεργός.');
+        });
+        syncReticleState();
+
+        // Click Ripple effect
+        document.addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'geekakiScratchCanvas') return;
+            const rip = document.createElement('span');
+            rip.className = 'phx-ripple';
+            rip.style.left = e.clientX + 'px';
+            rip.style.top = e.clientY + 'px';
+            document.body.appendChild(rip);
+            setTimeout(() => rip.remove(), 580);
+        });
+
+        // --- Hero Clickable «Ignite» PHX Logo ---
+        const igniteWrap = document.getElementById('igniteLogoWrap');
+        const igniteImg = document.getElementById('igniteLogoImg');
+        const igniteGlow = document.getElementById('igniteGlow');
+        const igniteBadge = document.getElementById('igniteComboBadge');
+        let igniteCombo = 0;
+        let igniteResetTimer = null;
+
+        if (igniteWrap && igniteImg) {
+            if (isFinePointer) {
+                igniteWrap.addEventListener('mousemove', (e) => {
+                    const rect = igniteWrap.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width - 0.5;
+                    const py = (e.clientY - rect.top) / rect.height - 0.5;
+                    igniteImg.style.transform = `rotateY(${px * 18}deg) rotateX(${py * -18}deg) scale(1.04)`;
+                });
+                igniteWrap.addEventListener('mouseleave', () => {
+                    igniteImg.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+                });
+            }
+
+            const triggerIgnite = () => {
+                igniteCombo += 1;
+                clearTimeout(igniteResetTimer);
+
+                // Shockwave ring
+                const ring = document.createElement('span');
+                ring.className = 'ignite-ring';
+                igniteWrap.appendChild(ring);
+                setTimeout(() => ring.remove(), 780);
+
+                // Brief hot glow boost
+                igniteImg.classList.add('phx-drop-shadow-hot');
+                igniteGlow.style.transform = 'scale(1.22)';
+                igniteGlow.style.opacity = '1';
+                setTimeout(() => {
+                    igniteImg.classList.remove('phx-drop-shadow-hot');
+                    igniteGlow.style.transform = 'scale(1)';
+                }, 320);
+
+                // Combo Badge
+                igniteBadge.textContent = igniteCombo >= 10
+                    ? `💥 PHOENIX IGNITED! x${igniteCombo}`
+                    : `🔥 x${igniteCombo}`;
+                igniteBadge.classList.remove('hidden', 'combo-pop');
+                void igniteBadge.offsetWidth;
+                igniteBadge.classList.add('combo-pop');
+
+                // Escalating synth chime
+                const pitch = Math.min(980, 280 + igniteCombo * 48);
+                playTone(pitch, 0.14, 'sawtooth', 0.04, pitch * 1.45);
+
+                // Burst floating fire sparks from logo center
+                const rect = igniteWrap.getBoundingClientRect();
+                const sparkCount = igniteCombo >= 10 ? 5 : 2;
+                for (let i = 0; i < sparkCount; i++) {
+                    spawnFloatingEmoji(igniteCombo >= 10 ? '💥' : '🔥', rect.left + rect.width / 2 + (Math.random() - 0.5) * 80, rect.top + rect.height / 2);
+                }
+
+                igniteResetTimer = setTimeout(() => {
+                    igniteCombo = 0;
+                    igniteBadge.classList.add('hidden');
+                }, 2600);
+            };
+
+            igniteWrap.addEventListener('click', triggerIgnite);
+            igniteWrap.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerIgnite();
+                }
+            });
+        }
+
+        // --- About 15" TL;DR <-> Full Story Toggle ---
+        function setAboutMode(mode) {
+            const tldrView = document.getElementById('aboutTldrView');
+            const fullView = document.getElementById('aboutFullView');
+            const tldrBtn = document.getElementById('aboutTldrBtn');
+            const fullBtn = document.getElementById('aboutFullBtn');
+            const activeClasses = ['bg-gradient-to-r', 'from-phoenix-500', 'to-phoenix-red', 'text-white', 'di-force-white', 'phx-glow-sm'];
+            const inactiveClasses = ['text-gray-300', 'hover:text-white'];
+
+            if (mode === 'tldr') {
+                tldrView.classList.remove('hidden');
+                fullView.classList.add('hidden');
+                tldrBtn.classList.add(...activeClasses);
+                tldrBtn.classList.remove(...inactiveClasses);
+                fullBtn.classList.remove(...activeClasses);
+                fullBtn.classList.add(...inactiveClasses);
+                tldrView.classList.remove('page-enter');
+                void tldrView.offsetWidth;
+                tldrView.classList.add('page-enter');
+            } else {
+                fullView.classList.remove('hidden');
+                tldrView.classList.add('hidden');
+                fullBtn.classList.add(...activeClasses);
+                fullBtn.classList.remove(...inactiveClasses);
+                tldrBtn.classList.remove(...activeClasses);
+                tldrBtn.classList.add(...inactiveClasses);
+                fullView.classList.remove('page-enter');
+                void fullView.offsetWidth;
+                fullView.classList.add('page-enter');
+            }
+            playTone(540, 0.06, 'sine', 0.04);
+        }
+
+        // --- Roster Data (Exact 10 Creators + Vibe tags & Catchphrases) ---
+        const TEAM_STREAMERS = [
+            { name: "Kill3rGuy94", role: "👑 LEADER & FOUNDER", description: "Καλωσήρθατε στο καναλι μου. Ειμαι ο Δημητρης και ειμαι noobas. Ελπιζω να περασετε καλα με την παρεα μας!", logo: "logos/Kill3rGuy94.png", link: "https://twitch.tv/kill3rguy94", vibes: ['chill', 'chaos'], catchphrase: "Είμαι ο Δημήτρης και είμαι official noobas — μπείτε στην παρέα! 🔥" },
+            { name: "YipYipMan_", role: "⭐ STREAMERS MANAGER", description: "🎮 **Welcome to YipYipMan's World!**Είμαι ο Πάρης ή Yip και εδώ θα βρεις από επικά plays και clutch moments μέχρι τα πιο απίθανα fails! 🔥💜 Μπες στο chat, χαλάρωσε και γίνε μέρος της παρέας μας", logo: "logos/YipYipMan_.png", link: "https://twitch.tv/yipyipman_", vibes: ['chill', 'chaos', 'ranked'], catchphrase: "Clutch moments… ή τα πιο απίθανα fails της βραδιάς! 🔥💜" },
+            { name: "catgamer_tv", role: "⚡ STREAMER", description: "Γεια σε όλους είμαι ο Σπύρος και μου αρέσει το gaming από εποχές Atari και Playstation!", logo: "logos/CatGamer.png", link: "https://twitch.tv/catgamer_tv", vibes: ['chill'], catchphrase: "Gaming από εποχές Atari & PlayStation — retro ψυχή! 🎮" },
+            { name: "CreepyPuppet_Tv", role: "⚡ STREAMER", description: "Καλά plays μόνο κατά τύχη!", logo: "logos/Creepy.png", logoPosition: "object-[80%_center]", link: "https://twitch.tv/creepypuppet_tv", vibes: ['chaos'], catchphrase: "Καλά plays αυστηρά και μόνο κατά τύχη! 🎯" },
+            { name: "FenChris", role: "⚡ STREAMER", description: "Just having fun playing games ⚡ Currently maining AION2", logo: "logos/Fenchris.png", link: "https://twitch.tv/fenchris", vibes: ['chill', 'ranked'], catchphrase: "Just having fun — currently maining AION2! ⚡" },
+            { name: "Ghost_R4in", role: "⚡ STREAMER", description: "Hello everyone! My name is Rain I'm 22 years old and I love to play video games alot!", logo: "logos/Ghost.png", link: "https://twitch.tv/ghost_r4in", vibes: ['chill', 'chaos'], catchphrase: "Love to play video games a lot — join the stream! 🎮" },
+            { name: "demon_gekkouga", role: "⚡ STREAMER", description: "Εεε γεια ειμαι ο Δημητρης ή αλλιως Κωστης, παιζω games μαλλον εχω χιουμορ!", logo: "logos/Gekkouga.png", link: "https://twitch.tv/demon_gekkouga", vibes: ['chaos', 'chill'], catchphrase: "Δημήτρης… ή αλλιώς Κωστής — μάλλον έχω χιούμορ! 😂" },
+            { name: "YioGki", role: "⚡ STREAMER", description: "Welcome,welcome.. to my channel take a sit and enjoy~! Κύριο game είναι το League of legends.", logo: "logos/Yiogki.png", link: "https://twitch.tv/yiogki", vibes: ['ranked', 'chill'], catchphrase: "Take a sit and enjoy — League of Legends time! ⚔️" },
+            { name: "VanessaMermaid", role: "⚡ STREAMER", description: "🎙️ Είμαι η Βανέσα — γοργόνα με attitude. Συνήθως ήρεμη, μέχρι να μου πατήσουν τα κουμπιά. 🎮 LOL (Seraphine), Rocket League & διάφορα άλλα games.🌊 Owner του Atlantis, με cozy vibes, μουσική, γέλιο και λίγο chaos.Αν θες gaming, χαβαλέ και αυθεντικές στιγμές... καλώς ήρθες!.", logo: "logos/Vanessa.png", link: "https://www.twitch.tv/vanessamermaid", vibes: ['chill', 'chaos', 'ranked'], catchphrase: "Cozy vibes στο Atlantis… μέχρι να μου πατήσουν τα κουμπιά! 🌊" },
+            { name: "lumakiii", role: "⚡ STREAMER", description: "Heyoo I'm Lumi and i play League, welcome to my stream! Have fun ⁠♡", logo: "logos/Lumi.png", link: "https://www.twitch.tv/lumakiii", vibes: ['chill', 'ranked'], catchphrase: "Heyoo I'm Lumi — League time, have fun! ♡" }
+        ];
+
+        function getTwitchUsername(s) {
+            return (
+                typeof PHOENIX_CONFIG !== 'undefined' &&
+                PHOENIX_CONFIG.twitchUsernames &&
+                PHOENIX_CONFIG.twitchUsernames[s.name]
+            ) ? PHOENIX_CONFIG.twitchUsernames[s.name].toLowerCase() : s.name.toLowerCase();
+        }
+
+        const grid = document.getElementById('streamer-grid');
+        TEAM_STREAMERS.forEach((s, idx) => {
+            const isSpecial = s.role.includes('LEADER') || s.role.includes('MANAGER');
+            const badgeClass = isSpecial 
+                ? "bg-gradient-to-r from-phoenix-500 to-phoenix-red text-white di-force-white text-[10px] font-black px-3 py-1 rounded-full phx-glow-sm tracking-wider mb-3 inline-block uppercase border border-phoenix-500" 
+                : "glass text-phoenix-500 text-[10px] font-bold px-2.5 py-1 rounded-md tracking-widest mb-3 inline-block uppercase border border-phoenix-500/30";
+
+            const twitchUsername = getTwitchUsername(s);
+            const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(s.name)}&background=FF8C00&color=fff&size=120`;
+
+            grid.innerHTML += `
+                <div class="streamer-card glass p-6 rounded-2xl flex flex-col items-center text-center transform hover:-translate-y-2 relative group border border-white/10"
+                     data-streamer="${twitchUsername}"
+                     data-vibes="${s.vibes.join(',')}"
+                     style="animation-delay: ${idx * 45}ms;">
+                    <!-- Live Twitch Preview Thumbnail (Shown on hover ONLY when LIVE) -->
+                    <div class="live-preview-wrap bg-black/90">
+                        <img data-preview-for="${twitchUsername}" alt="${s.name} live preview" class="w-full h-full object-cover opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#141419] via-[#141419]/30 to-transparent"></div>
+                        <span class="notranslate absolute top-2.5 right-2.5 text-[9px] font-black uppercase px-2 py-0.5 rounded bg-red-600/90 text-white di-force-white tracking-wider">LIVE PREVIEW</span>
+                    </div>
+
+                    <!-- Catchphrase Speech Bubble -->
+                    <div class="catchphrase-bubble" role="status">
+                        <span class="block text-[9px] font-black uppercase tracking-widest text-phoenix-500 mb-0.5 notranslate">${s.name}</span>
+                        <span>"${s.catchphrase}"</span>
+                    </div>
+
+                    <!-- Live Status Badge -->
+                    <div class="live-badge notranslate absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-black/60 px-2.5 py-0.5 rounded border border-gray-700/50 transition-colors duration-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gray-500 live-dot-indicator"></span>
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400 live-text">Offline</span>
+                    </div>
+
+                    <!-- Mini Catchphrase Trigger Button -->
+                    <button type="button" onclick="toggleCatchphrase(this, event)" title="Ατάκα creator" aria-label="Δες ατάκα του ${s.name}" class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-black/50 border border-gray-700/60 hover:border-phoenix-500 hover:bg-phoenix-500/20 text-gray-300 hover:text-phoenix-500 flex items-center justify-center text-xs transition">
+                        💬
+                    </button>
+
+                    <div class="mt-3 mb-4 relative z-10">
+                        <img src="${s.logo}" alt="${s.name}" onerror="this.onerror=null; this.src='${fallbackAvatar}';" class="w-24 h-24 rounded-full border-2 border-phoenix-500 object-cover ${s.logoPosition || 'object-center'} bg-gray-900 shadow-lg group-hover:border-phoenix-red transition">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1 notranslate relative z-10">${s.name}</h3>
+                    <div class="relative z-10"><span class="${badgeClass} notranslate">${s.role}</span></div>
+                    <p class="text-gray-400 text-xs mb-6 italic flex-grow relative z-10">"${s.description}"</p>
+                    <a href="${s.link}" target="_blank" rel="noopener noreferrer" class="mt-auto relative z-10 border border-phoenix-500/60 text-phoenix-500 hover:bg-phoenix-500 hover:text-white px-6 py-2 rounded text-sm font-semibold transition w-full hover:shadow-[0_0_15px_rgba(var(--phx-primary-c),0.6)]">Δες Live</a>
+                </div>
+            `;
+        });
+
+        // Spotlight border tracking + Live Twitch preview lazy-loader on hover
+        document.querySelectorAll('.streamer-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            });
+            card.addEventListener('mouseenter', () => {
+                if (!card.classList.contains('is-live-card')) return;
+                const user = card.dataset.streamer;
+                const previewImg = card.querySelector(`[data-preview-for="${user}"]`);
+                if (previewImg) {
+                    const cacheBuster = Math.floor(Date.now() / 60000);
+                    const url = `https://static-cdn.jtvnw.net/previews-ttv/live_user_${encodeURIComponent(user)}-440x248.jpg?t=${cacheBuster}`;
+                    if (previewImg.dataset.loadedBucket !== String(cacheBuster)) {
+                        previewImg.onerror = () => { previewImg.closest('.live-preview-wrap').style.display = 'none'; };
+                        previewImg.onload = () => { previewImg.closest('.live-preview-wrap').style.display = 'block'; };
+                        previewImg.src = url;
+                        previewImg.dataset.loadedBucket = String(cacheBuster);
+                    }
+                }
+            });
+        });
+
+        // Catchphrase speech bubble controller
+        function toggleCatchphrase(btn, e) {
+            e.stopPropagation();
+            const card = btn.closest('.streamer-card');
+            const willOpen = !card.classList.contains('bubble-open');
+            document.querySelectorAll('.streamer-card.bubble-open').forEach(c => c.classList.remove('bubble-open'));
+            if (willOpen) {
+                card.classList.add('bubble-open');
+                playTone(580, 0.08, 'sine', 0.05, 780);
+            }
+        }
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.streamer-card')) {
+                document.querySelectorAll('.streamer-card.bubble-open').forEach(c => c.classList.remove('bubble-open'));
+            }
+        });
+
+        // --- Vibe Slider Filtering ---
+        const VIBE_KEYS = ['all', 'chill', 'chaos', 'ranked'];
+        const VIBE_LABELS = ['Όλοι', 'Cozy / Chill', 'Chaos & Fails', 'Tryhard'];
+        const vibeSlider = document.getElementById('vibeSlider');
+
+        function applyVibeFilter(idx) {
+            const key = VIBE_KEYS[idx] || 'all';
+            const cards = document.querySelectorAll('.streamer-card');
+            let matchCount = 0;
+
+            cards.forEach(card => {
+                const vibes = (card.dataset.vibes || '').split(',');
+                const matched = (key === 'all') || vibes.includes(key);
+                if (matched) matchCount++;
+                card.classList.toggle('vibe-dimmed', !matched);
+                card.classList.toggle('vibe-highlight', key !== 'all' && matched);
+            });
+
+            document.getElementById('vibeCountLabel').textContent = `${VIBE_LABELS[idx]} (${matchCount}/${cards.length})`;
+            document.querySelectorAll('.vibe-label').forEach(lbl => {
+                const isActive = Number(lbl.dataset.vibeIdx) === Number(idx);
+                lbl.classList.toggle('text-white', isActive);
+                lbl.classList.toggle('bg-phoenix-500/20', isActive);
+                lbl.classList.toggle('text-gray-400', !isActive);
+            });
+        }
+
+        function setVibe(idx) {
+            vibeSlider.value = String(idx);
+            applyVibeFilter(idx);
+            playTone(360 + idx * 100, 0.06, 'triangle', 0.04);
+        }
+        vibeSlider.addEventListener('input', (e) => {
+            applyVibeFilter(Number(e.target.value));
+            playTone(360 + Number(e.target.value) * 90, 0.04, 'triangle', 0.03);
+        });
+
+        // --- Track live streamers for Cards, Dynamic Island & Toast Alerts ---
+        const liveStreamersMap = new Map();
+        const prevLiveState = new Map();
+        let initialLiveCheckDone = false;
+
+        function updateIslandLiveUI() {
+            const liveCount = liveStreamersMap.size;
+            const statusPill = document.getElementById('diStatusPill');
+            const statusDot = document.getElementById('diStatusDot');
+            const statusText = document.getElementById('diStatusText');
+            const creatorsBadge = document.getElementById('diCreatorsLiveCount');
+            const liveStrip = document.getElementById('diLiveStrip');
+            const liveLinks = document.getElementById('diLiveLinks');
+
+            if (liveCount > 0) {
+                statusPill.classList.add('is-live');
+                statusDot.classList.remove('bg-phoenix-500');
+                statusDot.classList.add('bg-green-500', 'live-dot');
+                statusText.textContent = `${liveCount} LIVE`;
+
+                if (creatorsBadge) {
+                    creatorsBadge.textContent = String(liveCount);
+                    creatorsBadge.classList.remove('hidden');
+                }
+
+                if (liveStrip && liveLinks) {
+                    const pillsHtml = Array.from(liveStreamersMap.values()).map(s => `
+                        <a href="${s.link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="notranslate shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-950/60 border border-green-500/45 text-green-400 hover:bg-green-500/20 text-[11px] font-bold transition">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-400 live-dot"></span>
+                            <img src="${s.logo}" alt="${s.name}" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(s.name)}&background=16a34a&color=fff&size=48';" class="w-4 h-4 rounded-full object-cover ${s.logoPosition || 'object-center'}">
+                            <span>${s.name}</span>
+                            <span class="opacity-70">↗</span>
+                        </a>
+                    `).join('');
+                    liveLinks.innerHTML = `<span class="notranslate shrink-0 text-[9px] font-black uppercase tracking-widest text-green-400 mr-1">LIVE NOW:</span>${pillsHtml}`;
+                    liveStrip.classList.remove('hidden');
+                }
+            } else {
+                statusPill.classList.remove('is-live');
+                statusDot.classList.remove('bg-green-500', 'live-dot');
+                statusDot.classList.add('bg-phoenix-500');
+                statusText.textContent = 'PHX';
+
+                if (creatorsBadge) creatorsBadge.classList.add('hidden');
+                if (liveStrip) liveStrip.classList.add('hidden');
+            }
+        }
+
+        function updateStreamerBadge(username, isLive) {
+            const normalized = username.toLowerCase();
+            const card = document.querySelector(`[data-streamer="${normalized}"]`);
+            const streamer = TEAM_STREAMERS.find(s => getTwitchUsername(s) === normalized);
+            const wasLive = prevLiveState.get(normalized) === true;
+
+            if (isLive) {
+                if (streamer) liveStreamersMap.set(normalized, streamer);
+                if (initialLiveCheckDone && !wasLive && streamer) {
+                    showToast(`${streamer.name} μόλις μπήκε LIVE!`, {
+                        title: '● LIVE ΤΩΡΑ',
+                        avatar: streamer.logo,
+                        isLive: true,
+                        actionUrl: streamer.link,
+                        actionLabel: 'Δες ↗',
+                        duration: 7000
+                    });
+                    playTone(587, 0.12, 'sine', 0.05, 880);
+                }
+            } else {
+                liveStreamersMap.delete(normalized);
+                if (typeof activeHoverPreviewUser !== 'undefined' && activeHoverPreviewUser === normalized) {
+                    hideLiveHoverPopup(true);
+                }
+            }
+            prevLiveState.set(normalized, Boolean(isLive));
+            updateIslandLiveUI();
+
+            if (!card) return;
+            card.classList.toggle('is-live-card', Boolean(isLive));
+
+            const badge = card.querySelector('.live-badge');
+            const dot = card.querySelector('.live-dot-indicator');
+            const text = card.querySelector('.live-text');
+
+            if (isLive) {
+                badge.classList.remove('border-gray-700/50');
+                badge.classList.add('border-green-500/50', 'bg-green-950/60');
+                dot.classList.remove('bg-gray-500');
+                dot.classList.add('bg-green-500', 'live-dot');
+                text.textContent = 'LIVE';
+                text.classList.remove('text-gray-400');
+                text.classList.add('text-green-400');
+            } else {
+                badge.classList.add('border-gray-700/50');
+                badge.classList.remove('border-green-500/50', 'bg-green-950/60');
+                dot.classList.add('bg-gray-500');
+                dot.classList.remove('bg-green-500', 'live-dot');
+                text.textContent = 'OFFLINE';
+                text.classList.add('text-gray-400');
+                text.classList.remove('text-green-400');
+            }
+        }
+
+        // --- Live Hover Mini-Preview Popup Window Logic ---
+        const hoverPopupEl = document.getElementById('liveHoverPopup');
+        const hoverPopupTitle = document.getElementById('liveHoverTitle');
+        const hoverPopupLink = document.getElementById('liveHoverLink');
+        const hoverPopupWrap = document.getElementById('liveHoverFrameWrap');
+
+        let hoverOpenTimer = null;
+        let hoverCloseTimer = null;
+        let activeHoverPreviewUser = null;
+
+        function positionHoverPopup(card) {
+            if (!hoverPopupEl || !card) return;
+            const rect = card.getBoundingClientRect();
+            const popupW = Math.min(320, window.innerWidth - 24);
+            const popupH = Math.round(popupW * 9 / 16) + 36;
+            const gap = 12;
+
+            hoverPopupEl.style.width = `${popupW}px`;
+
+            let left = rect.left + (rect.width / 2) - (popupW / 2);
+            left = Math.max(12, Math.min(window.innerWidth - popupW - 12, left));
+
+            let top = rect.top - popupH - gap;
+            if (top < 78) {
+                top = rect.bottom + gap;
+            }
+            top = Math.max(78, Math.min(window.innerHeight - popupH - 12, top));
+
+            hoverPopupEl.style.left = `${left}px`;
+            hoverPopupEl.style.top = `${top}px`;
+        }
+
+        function showLiveHoverPopup(card, username) {
+            const streamer = liveStreamersMap.get(username);
+            if (!streamer || !hoverPopupEl) return;
+
+            clearTimeout(hoverCloseTimer);
+            if (activeHoverPreviewUser === username && hoverPopupEl.classList.contains('is-visible')) {
+                positionHoverPopup(card);
+                return;
+            }
+
+            activeHoverPreviewUser = username;
+            hoverPopupTitle.textContent = `${streamer.name} • LIVE`;
+            hoverPopupLink.href = streamer.link;
+
+            const parentHost = window.location.hostname || 'localhost';
+            if (window.location.protocol === 'file:') {
+                hoverPopupWrap.innerHTML = `<div class="p-4 text-center text-xs text-gray-400">Το live player του Twitch λειτουργεί όταν η σελίδα τρέχει σε domain ή localhost.</div>`;
+            } else {
+                hoverPopupWrap.innerHTML = `
+                    <iframe
+                        src="https://player.twitch.tv/?channel=${encodeURIComponent(username)}&parent=${encodeURIComponent(parentHost)}&muted=true&autoplay=true"
+                        class="w-full h-full border-0"
+                        allowfullscreen>
+                    </iframe>
+                `;
+            }
+
+            hoverPopupEl.classList.remove('hidden');
+            positionHoverPopup(card);
+            requestAnimationFrame(() => hoverPopupEl.classList.add('is-visible'));
+        }
+
+        function hideLiveHoverPopup(immediate = false) {
+            clearTimeout(hoverOpenTimer);
+            clearTimeout(hoverCloseTimer);
+
+            const teardown = () => {
+                if (!hoverPopupEl) return;
+                hoverPopupEl.classList.remove('is-visible');
+                setTimeout(() => {
+                    if (hoverPopupEl && !hoverPopupEl.classList.contains('is-visible')) {
+                        hoverPopupEl.classList.add('hidden');
+                        if (hoverPopupWrap) hoverPopupWrap.innerHTML = '';
+                        activeHoverPreviewUser = null;
+                    }
+                }, immediate ? 0 : 200);
+            };
+
+            if (immediate) {
+                teardown();
+            } else {
+                hoverCloseTimer = setTimeout(teardown, 160);
+            }
+        }
+
+        if (hoverPopupEl && isFinePointer) {
+            document.querySelectorAll('.streamer-card').forEach(card => {
+                const username = card.dataset.streamer;
+                card.addEventListener('mouseenter', () => {
+                    if (!card.classList.contains('is-live-card') || !liveStreamersMap.has(username)) return;
+                    clearTimeout(hoverCloseTimer);
+                    clearTimeout(hoverOpenTimer);
+                    hoverOpenTimer = setTimeout(() => {
+                        if (card.matches(':hover') && liveStreamersMap.has(username)) {
+                            showLiveHoverPopup(card, username);
+                        }
+                    }, 300);
+                });
+                card.addEventListener('mouseleave', () => {
+                    clearTimeout(hoverOpenTimer);
+                    hideLiveHoverPopup(false);
+                });
+            });
+
+            hoverPopupEl.addEventListener('mouseenter', () => clearTimeout(hoverCloseTimer));
+            hoverPopupEl.addEventListener('mouseleave', () => hideLiveHoverPopup(false));
+            window.addEventListener('scroll', () => {
+                if (activeHoverPreviewUser) hideLiveHoverPopup(true);
+            }, { passive: true });
+            window.addEventListener('resize', () => {
+                if (activeHoverPreviewUser) hideLiveHoverPopup(true);
+            }, { passive: true });
+        }
+
+        function announceInitialLiveToasts() {
+            if (initialLiveCheckDone) return;
+            initialLiveCheckDone = true;
+            const liveList = Array.from(liveStreamersMap.values());
+            if (liveList.length === 1) {
+                const s = liveList[0];
+                showToast(`${s.name} είναι LIVE αυτή τη στιγμή!`, {
+                    title: '● LIVE ΤΩΡΑ',
+                    avatar: s.logo,
+                    isLive: true,
+                    actionUrl: s.link,
+                    actionLabel: 'Δες ↗',
+                    duration: 7000
+                });
+            } else if (liveList.length > 1) {
+                showToast(`${liveList.length} creators είναι LIVE τώρα!`, {
+                    title: '● PHOENIX LIVE',
+                    isLive: true,
+                    actionLabel: 'Ρόστερ ↗',
+                    onAction: () => navigate('streamers'),
+                    duration: 7000
+                });
+            }
+        }
+
+        async function checkLiveFallback(usernames) {
+            await Promise.all(usernames.map(async (username) => {
+                try {
+                    const res = await fetch(`https://decapi.me/twitch/uptime/${username}`);
+                    const statusText = (await res.text()).trim().toLowerCase();
+                    const isLive = statusText.length > 0 && !statusText.includes('offline') && !statusText.includes('error') && !statusText.includes('not found');
+                    updateStreamerBadge(username, isLive);
+                } catch (err) {
+                    console.error(`Σφάλμα ελέγχου για ${username}:`, err);
+                }
+            }));
+            announceInitialLiveToasts();
+        }
+
+        async function checkLiveStatus() {
+            const usernames = TEAM_STREAMERS.map(s => getTwitchUsername(s));
+
+            const clientId = (typeof PHOENIX_CONFIG !== 'undefined') ? PHOENIX_CONFIG.twitchClientId : "";
+            const accessToken = (typeof PHOENIX_CONFIG !== 'undefined') ? PHOENIX_CONFIG.twitchAccessToken : "";
+
+            if (clientId && accessToken) {
+                try {
+                    const queryParams = usernames.map(u => `user_login=${u}`).join('&');
+                    const response = await fetch(`https://api.twitch.tv/helix/streams?${queryParams}`, {
+                        headers: {
+                            'Client-ID': clientId,
+                            'Authorization': `Bearer ${accessToken}`
+                        }
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        const liveSet = new Set((data.data || []).map(stream => stream.user_login.toLowerCase()));
+                        usernames.forEach(u => updateStreamerBadge(u, liveSet.has(u)));
+                        announceInitialLiveToasts();
+                        return;
+                    }
+                } catch (error) {
+                    console.warn("Twitch Helix API απέτυχε, ενεργοποίηση εναλλακτικού ελέγχου...", error);
+                }
+            }
+
+            await checkLiveFallback(usernames);
+        }
+
+        // --- Scratch-to-Reveal Card (Geekaki.gr) ---
+        let scratchInitialized = false;
+        let scratchCleared = false;
+        let scratchDrawing = false;
+
+        function populateScratchUnderlay() {
+            const badge = document.getElementById('scratchBadge');
+            const txt = document.getElementById('scratchText');
+            const btn = document.getElementById('scratchCopyBtn');
+            if (!badge || !txt || !btn) return;
+            if (GEEKAKI_PARTNER_REVEAL.code) {
+                badge.textContent = '★ ΚΩΔΙΚΟΣ ΣΥΝΕΡΓΑΣΙΑΣ ★';
+                txt.textContent = GEEKAKI_PARTNER_REVEAL.code;
+                txt.classList.add('font-mono', 'tracking-widest', 'text-phoenix-500');
+                btn.textContent = 'Αντιγραφή Κωδικού';
+            } else {
+                badge.textContent = GEEKAKI_PARTNER_REVEAL.badge;
+                txt.textContent = GEEKAKI_PARTNER_REVEAL.fallbackText;
+                btn.textContent = GEEKAKI_PARTNER_REVEAL.copyLabel;
+            }
+        }
+
+        function drawScratchFoil() {
+            const canvas = document.getElementById('geekakiScratchCanvas');
+            const wrap = document.getElementById('geekakiScratchWrap');
+            if (!canvas || !wrap) return;
+            const rect = wrap.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.globalCompositeOperation = 'source-over';
+
+            const styles = getComputedStyle(document.documentElement);
+            const c1 = styles.getPropertyValue('--phx-primary').trim() || '#FF8C00';
+            const c2 = styles.getPropertyValue('--phx-secondary').trim() || '#FF3B30';
+
+            const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+            grad.addColorStop(0, c1);
+            grad.addColorStop(0.55, c2);
+            grad.addColorStop(1, c1);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, rect.width, rect.height);
+
+            // Diagonal sheen stripes
+            ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+            ctx.lineWidth = 10;
+            for (let x = -rect.height; x < rect.width + rect.height; x += 28) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x + rect.height, rect.height);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = 'rgba(255,255,255,0.96)';
+            ctx.font = '800 13px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✦ ΞΥΣΕ ΕΔΩ ΓΙΑ ΑΠΟΚΑΛΥΨΗ ✦', rect.width / 2, rect.height / 2);
+            canvas.classList.remove('is-cleared');
+            scratchCleared = false;
+        }
+
+        function initScratchCard() {
+            populateScratchUnderlay();
+            const canvas = document.getElementById('geekakiScratchCanvas');
+            if (!canvas) return;
+            if (!scratchCleared) drawScratchFoil();
+            if (scratchInitialized) return;
+            scratchInitialized = true;
+
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const pt = e.touches ? e.touches[0] : e;
+                return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
+            };
+
+            const scratchAt = (x, y) => {
+                if (scratchCleared) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 22, 0, Math.PI * 2);
+                ctx.fill();
+                checkScratchPercent();
+            };
+
+            const checkScratchPercent = () => {
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width, h = canvas.height;
+                if (w === 0 || h === 0) return;
+                const data = ctx.getImageData(0, 0, w, h).data;
+                let transparent = 0, total = 0;
+                for (let i = 3; i < data.length; i += 64) {
+                    total++;
+                    if (data[i] < 128) transparent++;
+                }
+                if (total > 0 && transparent / total > 0.42) {
+                    scratchCleared = true;
+                    canvas.classList.add('is-cleared');
+                    playTone(580, 0.12, 'triangle', 0.06, 980);
+                    const r = canvas.getBoundingClientRect();
+                    spawnFloatingEmoji('🎉', r.left + r.width * 0.35, r.top + r.height / 2);
+                    spawnFloatingEmoji('✨', r.left + r.width * 0.65, r.top + r.height / 2);
+                }
+            };
+
+            canvas.addEventListener('mousedown', (e) => { scratchDrawing = true; const p = getPos(e); scratchAt(p.x, p.y); });
+            window.addEventListener('mouseup', () => { scratchDrawing = false; });
+            canvas.addEventListener('mousemove', (e) => { if (!scratchDrawing) return; const p = getPos(e); scratchAt(p.x, p.y); });
+            canvas.addEventListener('touchstart', (e) => { scratchDrawing = true; const p = getPos(e); scratchAt(p.x, p.y); }, { passive: true });
+            canvas.addEventListener('touchend', () => { scratchDrawing = false; });
+            canvas.addEventListener('touchmove', (e) => { if (!scratchDrawing) return; e.preventDefault(); const p = getPos(e); scratchAt(p.x, p.y); }, { passive: false });
+        }
+
+        function resetScratchCard() {
+            scratchCleared = false;
+            drawScratchFoil();
+            playTone(400, 0.07, 'sine', 0.04, 280);
+        }
+
+        function copyScratchValue() {
+            const val = GEEKAKI_PARTNER_REVEAL.code || GEEKAKI_PARTNER_REVEAL.copyValue;
+            copyText(val, GEEKAKI_PARTNER_REVEAL.code ? `📋 Αντιγράφηκε ο κωδικός: ${val}` : '📋 Αντιγράφηκε το link geekaki.gr!');
+        }
+
+        // --- Clipboard Helper ---
+        function copyText(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg);
+                    playTone(680, 0.08, 'sine', 0.05, 920);
+                }).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+        function fallbackCopy(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            ta.remove();
+            showToast(successMsg);
+            playTone(680, 0.08, 'sine', 0.05, 920);
+        }
+
+        function copyDiscordInvite(e) {
+            if (e) e.stopPropagation();
+            copyText('https://discord.gg/dVAChyHX4j', '📋 Αντιγράφηκε το invite: discord.gg/dVAChyHX4j');
+        }
+
+        // --- Floating Reactions Bar ---
+        let reactionsState = { hype: 0, gg: 0, phx: 0 };
+        try {
+            const savedReacts = JSON.parse(safeGet('phx_reactions', '{}'));
+            reactionsState = {
+                hype: Number(savedReacts.hype) || 0,
+                gg: Number(savedReacts.gg) || 0,
+                phx: Number(savedReacts.phx) || 0
+            };
+        } catch (e) {}
+
+        function renderReactionCounts() {
+            ['hype', 'gg', 'phx'].forEach(k => {
+                const el = document.getElementById(`reactCount-${k}`);
+                if (el) el.textContent = String(reactionsState[k]);
+            });
+        }
+        renderReactionCounts();
+
+        function spawnFloatingEmoji(emoji, x, y) {
+            const el = document.createElement('span');
+            el.className = 'floating-emoji';
+            el.textContent = emoji;
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.style.setProperty('--sway', `${(Math.random() - 0.5) * 70}px`);
+            el.style.setProperty('--rot', `${(Math.random() - 0.5) * 40}deg`);
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1650);
+        }
+
+        function triggerReaction(key, emoji, btn) {
+            reactionsState[key] = (reactionsState[key] || 0) + 1;
+            safeSet('phx_reactions', JSON.stringify(reactionsState));
+            renderReactionCounts();
+            const r = btn.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => spawnFloatingEmoji(emoji, cx + (Math.random() - 0.5) * 32, cy), i * 70);
+            }
+            playTone(key === 'hype' ? 520 : key === 'gg' ? 620 : 720, 0.09, 'triangle', 0.05, 880);
+        }
+
+        // --- Dynamic Island Controller ---
+        const islandEl = document.getElementById('dynamicIsland');
+        const islandHeader = document.getElementById('diHeader');
+        const islandToggleBtn = document.getElementById('diToggleBtn');
+        const diCurrentLabel = document.getElementById('diCurrentLabel');
+        const diScrollProgress = document.getElementById('diScrollProgress');
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        const emberSweep = document.getElementById('emberSweep');
+
+        let currentPage = 'home';
+        let isPinned = false;
+        let suppressHover = false;
+        let hoverCloseTimer = null;
+
+        function setIslandExpanded(expanded) {
+            islandEl.classList.toggle('is-expanded', expanded);
+            islandHeader.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        }
+
+        function syncCompactLabel() {
+            const activeBtn = document.querySelector(`.nav-link[data-page="${currentPage}"] .di-label`);
+            if (activeBtn && diCurrentLabel) {
+                const txt = activeBtn.textContent.replace('↗', '').trim();
+                if (diCurrentLabel.textContent !== txt) {
+                    diCurrentLabel.textContent = txt;
+                }
+            }
+        }
+
+        function handleBrandClick(e) {
+            if (islandEl.classList.contains('is-expanded')) {
+                e.stopPropagation();
+                navigate('home');
+            }
+        }
+
+        function toggleIslandPin() {
+            clearTimeout(hoverCloseTimer);
+            const currentlyExpanded = islandEl.classList.contains('is-expanded');
+            if (currentlyExpanded) {
+                isPinned = false;
+                suppressHover = true;
+                setIslandExpanded(false);
+            } else {
+                isPinned = true;
+                suppressHover = false;
+                setIslandExpanded(true);
+            }
+            playTone(currentlyExpanded ? 360 : 540, 0.06, 'sine', 0.035);
+        }
+
+        islandHeader.addEventListener('click', toggleIslandPin);
+        islandHeader.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleIslandPin();
+            }
+        });
+        islandToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleIslandPin();
+        });
+
+        if (isFinePointer) {
+            islandEl.addEventListener('mouseenter', () => {
+                clearTimeout(hoverCloseTimer);
+                if (!suppressHover) {
+                    setIslandExpanded(true);
+                }
+            });
+            islandEl.addEventListener('mouseleave', () => {
+                suppressHover = false;
+                if (!isPinned) {
+                    hoverCloseTimer = setTimeout(() => {
+                        setIslandExpanded(false);
+                    }, 180);
+                }
+            });
+        }
+
+        // Click outside to close Dynamic Island
+        document.addEventListener('click', (e) => {
+            if (!islandEl.contains(e.target) && islandEl.classList.contains('is-expanded')) {
+                isPinned = false;
+                setIslandExpanded(false);
+            }
+        });
+
+        // Keyboard shortcuts: 1-6 to switch tabs, Esc to close island / bubbles
+        const KEY_ROUTES = { '1': 'home', '2': 'about', '3': 'streamers', '4': 'partners', '5': 'discord', '6': 'join' };
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (islandEl.classList.contains('is-expanded')) {
+                    isPinned = false;
+                    suppressHover = true;
+                    setIslandExpanded(false);
+                }
+                document.querySelectorAll('.streamer-card.bubble-open').forEach(c => c.classList.remove('bubble-open'));
+                document.querySelectorAll('.info-term.is-open').forEach(t => t.classList.remove('is-open'));
+                hideLiveHoverPopup(true);
+                return;
+            }
+            const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+            if (['input', 'textarea', 'select'].includes(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
+            if (KEY_ROUTES[e.key]) {
+                navigate(KEY_ROUTES[e.key]);
+            }
+        });
+
+        // Scroll glow, ember progress bar & Back-to-Top visibility
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+            diScrollProgress.style.width = progress + '%';
+            islandEl.classList.toggle('is-scrolled', scrollTop > 20);
+
+            const showTop = scrollTop > 180;
+            backToTopBtn.classList.toggle('opacity-0', !showTop);
+            backToTopBtn.classList.toggle('pointer-events-none', !showTop);
+            backToTopBtn.classList.toggle('translate-y-2', !showTop);
+        }, { passive: true });
+
+        backToTopBtn.addEventListener('click', () => {
+            backToTopBtn.classList.remove('is-launching');
+            void backToTopBtn.offsetWidth;
+            backToTopBtn.classList.add('is-launching');
+            playTone(300, 0.2, 'triangle', 0.05, 860);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Keep compact label synced when Google Translate changes nav button text
+        const diNavGrid = document.getElementById('diNavGrid');
+        if (diNavGrid && typeof MutationObserver !== 'undefined') {
+            const navObserver = new MutationObserver(syncCompactLabel);
+            navObserver.observe(diNavGrid, { childList: true, characterData: true, subtree: true });
+        }
+
+        // Navigation Router + Ember Sweep + Smooth Transition + Stagger Reveal + GA4
+        function navigate(pageId) {
+            hideLiveHoverPopup(true);
+            currentPage = pageId;
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('page-enter');
+            });
+
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.remove('hidden');
+                void target.offsetWidth;
+                target.classList.add('page-enter');
+            }
+
+            // Ember Sweep ribbon
+            if (emberSweep) {
+                emberSweep.classList.remove('is-active');
+                void emberSweep.offsetWidth;
+                emberSweep.classList.add('is-active');
+            }
+
+            // Stagger cards when entering Roster
+            if (pageId === 'streamers') {
+                document.querySelectorAll('.streamer-card').forEach(c => {
+                    c.classList.remove('is-staggered');
+                    void c.offsetWidth;
+                    c.classList.add('is-staggered');
+                });
+            }
+
+            // Initialize / resize scratch card once visible in Partners
+            if (pageId === 'partners') {
+                requestAnimationFrame(initScratchCard);
+            }
+
+            if (typeof gtag === 'function') {
+                gtag('event', 'page_view', {
+                    page_title: 'Phoenix Force - ' + pageId.toUpperCase(),
+                    page_path: '/' + pageId
+                });
+            }
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.page === pageId);
+            });
+
+            syncCompactLabel();
+            playTone(460, 0.06, 'sine', 0.035, 620);
+
+            // Smoothly collapse Dynamic Island after navigating
+            clearTimeout(hoverCloseTimer);
+            isPinned = false;
+            suppressHover = true;
+            setIslandExpanded(false);
+
+            window.scrollTo(0, 0);
+            diScrollProgress.style.width = '0%';
+        }
+
+        // Theme Toggle
+        document.getElementById('themeToggle').addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.body.classList.toggle('dark');
+            document.documentElement.classList.toggle('dark');
+            playTone(document.body.classList.contains('dark') ? 320 : 620, 0.07, 'sine', 0.04);
+        });
+
+        // Google Translate Logic (Default: Greek 'el' -> Toggle to English 'en')
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'el',
+                includedLanguages: 'el,en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        function getCurrentLang() {
+            const match = document.cookie.match(/googtrans=\/[^\/]+\/([^;]+)/);
+            return match ? match[1] : 'el';
+        }
+
+        function updateLangButton() {
+            const current = getCurrentLang();
+            const label = document.getElementById('langLabel');
+            if (label) {
+                label.textContent = (current === 'en') ? 'GR' : 'EN';
+            }
+        }
+
+        function toggleLanguage(e) {
+            if (e) e.stopPropagation();
+            const current = getCurrentLang();
+            const targetLang = (current === 'en') ? 'el' : 'en';
+            
+            document.cookie = `googtrans=/el/${targetLang}; path=/`;
+            document.cookie = `googtrans=/el/${targetLang}; path=/; domain=${window.location.hostname}`;
+            
+            const select = document.querySelector('.goog-te-combo');
+            if (select) {
+                select.value = targetLang;
+                select.dispatchEvent(new Event('change'));
+                updateLangButton();
+                setTimeout(syncCompactLabel, 600);
+            } else {
+                window.location.reload();
+            }
+        }
+
+        // Startup
+        window.addEventListener('DOMContentLoaded', () => {
+            applyPalette(safeGet('phx_palette', 'orange'));
+            updateLangButton();
+            syncCompactLabel();
+            checkLiveStatus();
+            setInterval(checkLiveStatus, 60000);
+        });
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
