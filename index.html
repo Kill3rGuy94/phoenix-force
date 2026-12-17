@@ -1243,7 +1243,6 @@
         }
 
         // --- Easy Geekaki Scratch-to-Reveal Config ---
-        // Αν βγάλετε επίσημο εκπτωτικό κωδικό, βάλτε τον στο `code` (π.χ. "PHX10").
         const GEEKAKI_PARTNER_REVEAL = {
             code: "",
             badge: "★ ΕΠΙΣΗΜΟΣ ΣΥΝΕΡΓΑΤΗΣ ★",
@@ -1335,7 +1334,6 @@
                 if (actBtn) actBtn.addEventListener('click', () => { options.onAction(); dismiss(); });
             }
 
-            // Cap max simultaneous toasts to 3
             while (container.children.length >= 3) {
                 container.firstElementChild.remove();
             }
@@ -1454,13 +1452,11 @@
                 igniteCombo += 1;
                 clearTimeout(igniteResetTimer);
 
-                // Shockwave ring
                 const ring = document.createElement('span');
                 ring.className = 'ignite-ring';
                 igniteWrap.appendChild(ring);
                 setTimeout(() => ring.remove(), 780);
 
-                // Brief hot glow boost
                 igniteImg.classList.add('phx-drop-shadow-hot');
                 igniteGlow.style.transform = 'scale(1.22)';
                 igniteGlow.style.opacity = '1';
@@ -1469,7 +1465,6 @@
                     igniteGlow.style.transform = 'scale(1)';
                 }, 320);
 
-                // Combo Badge
                 igniteBadge.textContent = igniteCombo >= 10
                     ? `💥 PHOENIX IGNITED! x${igniteCombo}`
                     : `🔥 x${igniteCombo}`;
@@ -1477,11 +1472,9 @@
                 void igniteBadge.offsetWidth;
                 igniteBadge.classList.add('combo-pop');
 
-                // Escalating synth chime
                 const pitch = Math.min(980, 280 + igniteCombo * 48);
                 playTone(pitch, 0.14, 'sawtooth', 0.04, pitch * 1.45);
 
-                // Burst floating fire sparks from logo center
                 const rect = igniteWrap.getBoundingClientRect();
                 const sparkCount = igniteCombo >= 10 ? 5 : 2;
                 for (let i = 0; i < sparkCount; i++) {
@@ -1755,7 +1748,7 @@
                 }
             } else {
                 liveStreamersMap.delete(normalized);
-                if (typeof activeHoverPreviewUser !== 'undefined' && activeHoverPreviewUser === normalized) {
+                if (activeHoverPreviewUser === normalized) {
                     hideLiveHoverPopup(true);
                 }
             }
@@ -1788,7 +1781,7 @@
             }
         }
 
-        // --- Live Hover Mini-Preview Popup Window Logic ---
+        // --- Live Hover Mini-Preview Popup Window Logic (with <iframe>) ---
         const hoverPopupEl = document.getElementById('liveHoverPopup');
         const hoverPopupTitle = document.getElementById('liveHoverTitle');
         const hoverPopupLink = document.getElementById('liveHoverLink');
@@ -2021,7 +2014,6 @@
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, rect.width, rect.height);
 
-            // Diagonal sheen stripes
             ctx.strokeStyle = 'rgba(255,255,255,0.16)';
             ctx.lineWidth = 10;
             for (let x = -rect.height; x < rect.width + rect.height; x += 28) {
@@ -2258,7 +2250,6 @@
             });
         }
 
-        // Click outside to close Dynamic Island
         document.addEventListener('click', (e) => {
             if (!islandEl.contains(e.target) && islandEl.classList.contains('is-expanded')) {
                 isPinned = false;
@@ -2266,7 +2257,6 @@
             }
         });
 
-        // Keyboard shortcuts: 1-6 to switch tabs, Esc to close island / bubbles
         const KEY_ROUTES = { '1': 'home', '2': 'about', '3': 'streamers', '4': 'partners', '5': 'discord', '6': 'join' };
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
@@ -2287,7 +2277,6 @@
             }
         });
 
-        // Scroll glow, ember progress bar & Back-to-Top visibility
         window.addEventListener('scroll', () => {
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -2309,14 +2298,12 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Keep compact label synced when Google Translate changes nav button text
         const diNavGrid = document.getElementById('diNavGrid');
         if (diNavGrid && typeof MutationObserver !== 'undefined') {
             const navObserver = new MutationObserver(syncCompactLabel);
             navObserver.observe(diNavGrid, { childList: true, characterData: true, subtree: true });
         }
 
-        // Navigation Router + Ember Sweep + Smooth Transition + Stagger Reveal + GA4
         function navigate(pageId) {
             hideLiveHoverPopup(true);
             currentPage = pageId;
@@ -2332,14 +2319,12 @@
                 target.classList.add('page-enter');
             }
 
-            // Ember Sweep ribbon
             if (emberSweep) {
                 emberSweep.classList.remove('is-active');
                 void emberSweep.offsetWidth;
                 emberSweep.classList.add('is-active');
             }
 
-            // Stagger cards when entering Roster
             if (pageId === 'streamers') {
                 document.querySelectorAll('.streamer-card').forEach(c => {
                     c.classList.remove('is-staggered');
@@ -2348,7 +2333,6 @@
                 });
             }
 
-            // Initialize / resize scratch card once visible in Partners
             if (pageId === 'partners') {
                 requestAnimationFrame(initScratchCard);
             }
@@ -2367,7 +2351,6 @@
             syncCompactLabel();
             playTone(460, 0.06, 'sine', 0.035, 620);
 
-            // Smoothly collapse Dynamic Island after navigating
             clearTimeout(hoverCloseTimer);
             isPinned = false;
             suppressHover = true;
@@ -2377,7 +2360,6 @@
             diScrollProgress.style.width = '0%';
         }
 
-        // Theme Toggle
         document.getElementById('themeToggle').addEventListener('click', (e) => {
             e.stopPropagation();
             document.body.classList.toggle('dark');
@@ -2385,7 +2367,6 @@
             playTone(document.body.classList.contains('dark') ? 320 : 620, 0.07, 'sine', 0.04);
         });
 
-        // Google Translate Logic (Default: Greek 'el' -> Toggle to English 'en')
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
                 pageLanguage: 'el',
@@ -2426,7 +2407,6 @@
             }
         }
 
-        // Startup
         window.addEventListener('DOMContentLoaded', () => {
             applyPalette(safeGet('phx_palette', 'orange'));
             updateLangButton();
