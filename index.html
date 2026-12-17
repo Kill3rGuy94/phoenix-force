@@ -1107,7 +1107,7 @@ GEEKAKI<span class="text-phoenix-500">.GR</span>
 <div class="absolute inset-0 flex flex-col sm:flex-row items-center justify-between gap-2 px-4 py-3 text-center sm:text-left">
 <div class="min-w-0">
 <span id="scratchBadge" class="block text-[9px] font-black uppercase tracking-widest text-phoenix-500 notranslate">★ ΕΚΠΤΩΤΙΚΟΣ ΚΩΔΙΚΟΣ GEEKAKI ★</span>
-<span id="scratchText" class="block text-sm sm:text-base font-black tracking-widest text-white di-force-white truncate notranslate">PHOENIX10</span>
+<span id="scratchText" class="block text-sm sm:text-base font-black tracking-widest text-white di-force-white truncate notranslate">PHOENIXOFFER</span>
 </div>
 <button type="button" id="scratchCopyBtn" onclick="copyScratchValue()" class="shrink-0 bg-gradient-to-r from-phoenix-500 to-phoenix-red text-white di-force-white text-[11px] font-black px-3.5 py-2 rounded-lg hover:opacity-95 transition phx-glow-sm">
 Αντιγραφή Κωδικού
@@ -1250,7 +1250,7 @@ if (applyFormEl) applyFormEl.action = PHOENIX_CONFIG.formspreeEndpoint;
 
 // --- Easy Geekaki Scratch-to-Reveal Config ---
 const GEEKAKI_PARTNER_REVEAL = {
-code: "PHOENIX10", // <-- Άλλαξε εδώ τον εκπτωτικό κωδικό σου (αν το αφήσεις "" δείχνει το fallbackText)
+code: "PHOENIXOFFER",
 badge: "★ ΕΠΙΣΗΜΟΣ ΣΥΝΕΡΓΑΤΗΣ ★",
 fallbackText: "Μπες στο Discord μας για giveaways & drops!",
 copyValue: "https://www.geekaki.gr/en",
@@ -1944,7 +1944,7 @@ const btn = document.getElementById('scratchCopyBtn');
 if (!badge || !txt || !btn) return;
 if (GEEKAKI_PARTNER_REVEAL.code) {
 badge.textContent = '★ ΕΚΠΤΩΤΙΚΟΣ ΚΩΔΙΚΟΣ GEEKAKI ★';
-txt.textContent = PHOENIXOFFER;
+txt.textContent = GEEKAKI_PARTNER_REVEAL.code;
 txt.classList.add('font-mono', 'tracking-widest', 'text-phoenix-500');
 btn.textContent = 'Αντιγραφή Κωδικού';
 } else {
@@ -2050,6 +2050,12 @@ canvas.addEventListener('touchstart', (e) => { scratchDrawing = true; const p = 
 canvas.addEventListener('touchend', () => { scratchDrawing = false; });
 canvas.addEventListener('touchmove', (e) => { if (!scratchDrawing) return; e.preventDefault(); const p = getPos(e); scratchAt(p.x, p.y); }, { passive: false });
 }
+
+window.addEventListener('resize', () => {
+if (currentPage === 'partners' && scratchInitialized && !scratchCleared) {
+drawScratchFoil();
+}
+});
 
 function resetScratchCard() {
 scratchCleared = false;
