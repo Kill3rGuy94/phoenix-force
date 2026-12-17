@@ -1099,18 +1099,18 @@ GEEKAKI<span class="text-phoenix-500">.GR</span>
 <!-- Scratch-to-Reveal Card -->
 <div class="pt-2">
 <div class="flex items-center justify-between mb-1.5 px-1">
-<span class="text-[10px] font-black uppercase tracking-widest text-phoenix-500">🎟️ Ξύσε την κάρτα για έκπληξη</span>
+<span class="text-[10px] font-black uppercase tracking-widest text-phoenix-500">🎟️ Ξύσε την κάρτα για εκπτωτικό κωδικό</span>
 <button type="button" id="resetScratchBtn" onclick="resetScratchCard()" class="text-[10px] text-gray-400 hover:text-phoenix-500 font-semibold transition">↻ Ξανά</button>
 </div>
 <div id="geekakiScratchWrap" class="relative h-24 w-full rounded-2xl overflow-hidden border border-phoenix-500/45 bg-black/50 select-none">
 <!-- Underneath Revealed Content -->
 <div class="absolute inset-0 flex flex-col sm:flex-row items-center justify-between gap-2 px-4 py-3 text-center sm:text-left">
 <div class="min-w-0">
-<span id="scratchBadge" class="block text-[9px] font-black uppercase tracking-widest text-phoenix-500 notranslate">★ ΕΠΙΣΗΜΟΣ ΣΥΝΕΡΓΑΤΗΣ ★</span>
-<span id="scratchText" class="block text-xs sm:text-sm font-bold text-white di-force-white truncate">Μπες στο Discord μας για giveaways & drops!</span>
+<span id="scratchBadge" class="block text-[9px] font-black uppercase tracking-widest text-phoenix-500 notranslate">★ ΕΚΠΤΩΤΙΚΟΣ ΚΩΔΙΚΟΣ GEEKAKI ★</span>
+<span id="scratchText" class="block text-sm sm:text-base font-black tracking-widest text-white di-force-white truncate notranslate">PHOENIX10</span>
 </div>
 <button type="button" id="scratchCopyBtn" onclick="copyScratchValue()" class="shrink-0 bg-gradient-to-r from-phoenix-500 to-phoenix-red text-white di-force-white text-[11px] font-black px-3.5 py-2 rounded-lg hover:opacity-95 transition phx-glow-sm">
-Αντιγραφή Link ↗
+Αντιγραφή Κωδικού
 </button>
 </div>
 <!-- Scratch Foil Canvas -->
@@ -1250,7 +1250,7 @@ if (applyFormEl) applyFormEl.action = PHOENIX_CONFIG.formspreeEndpoint;
 
 // --- Easy Geekaki Scratch-to-Reveal Config ---
 const GEEKAKI_PARTNER_REVEAL = {
-code: "",
+code: "PHOENIX10", // <-- Άλλαξε εδώ τον εκπτωτικό κωδικό σου (αν το αφήσεις "" δείχνει το fallbackText)
 badge: "★ ΕΠΙΣΗΜΟΣ ΣΥΝΕΡΓΑΤΗΣ ★",
 fallbackText: "Μπες στο Discord μας για giveaways & drops!",
 copyValue: "https://www.geekaki.gr/en",
@@ -1943,8 +1943,8 @@ const txt = document.getElementById('scratchText');
 const btn = document.getElementById('scratchCopyBtn');
 if (!badge || !txt || !btn) return;
 if (GEEKAKI_PARTNER_REVEAL.code) {
-badge.textContent = '★ ΚΩΔΙΚΟΣ ΣΥΝΕΡΓΑΣΙΑΣ ★';
-txt.textContent = GEEKAKI_PARTNER_REVEAL.code;
+badge.textContent = '★ ΕΚΠΤΩΤΙΚΟΣ ΚΩΔΙΚΟΣ GEEKAKI ★';
+txt.textContent = PHOENIXOFFER;
 txt.classList.add('font-mono', 'tracking-widest', 'text-phoenix-500');
 btn.textContent = 'Αντιγραφή Κωδικού';
 } else {
@@ -1992,7 +1992,7 @@ ctx.fillStyle = 'rgba(255,255,255,0.96)';
 ctx.font = '800 13px Inter, sans-serif';
 ctx.textAlign = 'center';
 ctx.textBaseline = 'middle';
-ctx.fillText('✦ ΞΥΣΕ ΕΔΩ ΓΙΑ ΑΠΟΚΑΛΥΨΗ ✦', rect.width / 2, rect.height / 2);
+ctx.fillText('✦ ΞΥΣΕ ΕΔΩ ΓΙΑ ΚΩΔΙΚΟ ✦', rect.width / 2, rect.height / 2);
 canvas.classList.remove('is-cleared');
 scratchCleared = false;
 }
